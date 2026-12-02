@@ -1,0 +1,25 @@
+info:
+  name: 02 add 1e999
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{calcUrl}}/operations"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: text
+    data: |-
+      {"type": "add", "arguments": [1e999, 1]}
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+
+settings:
+  encodeUrl: true

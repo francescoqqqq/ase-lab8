@@ -1,0 +1,6 @@
+name: integration
+variables:
+  - name: calcUrl
+    value: https://localhost:5005
+  - name: stringUrl
+    value: https://localhost:5005

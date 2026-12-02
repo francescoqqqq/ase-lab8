@@ -1,0 +1,25 @@
+info:
+  name: 05 upper control char
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{stringUrl}}/operations"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: text
+    data: |-
+      {"type": "upper", "arguments": ["a\u0000b"]}
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+
+settings:
+  encodeUrl: true
